@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Paired — Excel Practice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23166534'/%3E%3Cpath d='M4 4h8v8H4z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="phone-page">
+<main class="phone-card surface" aria-live="polite">
+  <span class="phone-status" id="phone-status">Connecting</span>
+  <h1 class="page-title" id="phone-title" style="font-size:1.45rem">Pairing session</h1>
+  <p class="page-subtitle mt-1" id="phone-subtitle">Connecting this device to the assessment.</p>
+  <div class="inset mt-3" style="padding:14px">
+    <p class="small" style="color:var(--ink-soft)"><strong>Monitoring companion active.</strong><br>Keep this page open, keep the screen on, and do not close the browser.</p>
+  </div>
+  <p class="mono mt-3" id="hb-status" style="color:var(--muted)">Waiting for heartbeat</p>
+</main>
+<script src="/js/api.js"></script>
+<script>
+const p = new URLSearchParams(location.search);
+const token = p.get('token'), key = p.get('key');
+let hb = null;
+
+function setStatus(kind, title, subtitle) {
+  const status = document.getElementById('phone-status');
+  status.className = 'phone-status ' + kind;
+  status.textContent = kind === 'ok' ? 'Connected' : kind === 'warn' ? 'Warning' : kind === 'danger' ? 'Ended' : 'Connecting';
+  document.getElementById('phone-title').textContent = title;
+  document.getElementById('phone-subtitle').textContent = subtitle;
+}
+
+async function pair() {
+  try {
+    const r = await API('/api/phone/pair', { method: 'POST', body: JSON.stringify({ token, key }) });
+    setStatus('ok', 'Phone connected', `Monitoring ${esc(r.testTitle)} for ${esc(r.studentName)}.`);
+    document.getElementById('hb-status').textContent = 'Heartbeat: active';
+    hb = setInterval(beat, 10000); beat();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) warnHide(); });
+  } catch (e) {
+    setStatus('danger', 'Pairing failed', e.message);
+    document.getElementById('hb-status').textContent = 'Pairing rejected';
+  }
+}
+function warnHide() {
+  setStatus('warn', 'Page hidden', 'This monitoring page is no longer visible. Return to it immediately.');
+  document.getElementById('hb-status').textContent = 'Warning: page hidden';
+}
+async function beat() {
+  try {
+    const r = await API('/api/phone/heartbeat', { method: 'POST', body: JSON.stringify({ token, key }) });
+    if (r.status && r.status !== 'active') {
+      clearInterval(hb);
+      setStatus('danger', `Test ${r.status}`, 'This monitoring session has ended.');
+      document.getElementById('hb-status').textContent = 'Heartbeat stopped';
+    } else {
+      document.getElementById('hb-status').textContent = `Heartbeat: ${new Date().toLocaleTimeString()}`;
+    }
+  } catch (e) { /* retry next beat */ }
+}
+pair();
+</script>
+</body>
+</html>

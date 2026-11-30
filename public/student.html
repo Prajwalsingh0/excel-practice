@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Practice — Student Assessment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23166534'/%3E%3Cpath d='M4 4h8v8H4z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="exam-shell">
+<header class="topbar">
+  <div class="exam-topbar-inner">
+    <a class="brand" href="/" aria-label="Excel Practice home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span><span class="brand-name">Excel Practice</span><span class="brand-sub">Assessment</span></span>
+    </a>
+    <div class="exam-status hidden" id="exam-status">
+      <div class="timer-block" aria-live="off">
+        <div class="timer-label" id="timer-label">Time remaining</div>
+        <div class="timer" id="timer" aria-live="polite">--:--</div>
+      </div>
+      <span class="monitor-chip" id="monitor-chip" role="status"><span class="dot"></span><span id="monitor-text">Initializing</span></span>
+      <span class="violation-count" id="viol" aria-label="Violations">0 / 0</span>
+    </div>
+  </div>
+</header>
+
+<main class="exam-main">
+  <section id="landing" class="surface hidden" aria-labelledby="landing-title">
+    <div class="landing-body">
+      <div class="eyebrow" id="t-code">Secure assessment</div>
+      <h1 id="landing-title" class="page-title mt-2">Workbook assessment</h1>
+      <p id="t-desc" class="page-subtitle mt-1"></p>
+
+      <div class="grid-2 mt-3">
+        <div class="field">
+          <label for="stu-name">Candidate name</label>
+          <input id="stu-name" class="input" type="text" autocomplete="name" placeholder="e.g., Rahul Sharma" required>
+          <span class="field-hint">This name is attached to your attempt and result.</span>
+        </div>
+        <div class="inset" style="padding:14px">
+          <div class="eyebrow">Before you start</div>
+          <ul class="pair-steps mt-2" style="margin-top:10px">
+            <li class="pair-step"><b>1</b><span>Use a stable internet connection and keep this tab visible.</span></li>
+            <li class="pair-step"><b>2</b><span>Pair a phone for monitoring before entering the test.</span></li>
+            <li class="pair-step"><b>3</b><span>Download each dataset, work in Excel, and upload the finished workbook.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row mt-3">
+        <button class="btn" id="start-btn">Start assessment</button>
+        <span class="muted">Your timer starts after the attempt is created.</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="test-view" class="hidden">
+    <section id="pair-card" class="surface" aria-labelledby="pair-title">
+      <div class="card">
+        <div class="eyebrow">Monitoring setup</div>
+        <h2 id="pair-title" class="page-title mt-1">Pair your monitoring device</h2>
+        <p class="page-subtitle mt-1">Scan the QR code with your phone. Keep the companion page open during the assessment. Leaving this page, losing focus, or disconnecting the phone may be recorded as a violation.</p>
+        <div class="pair-layout mt-3">
+          <div class="qr-frame"><img id="qr-img" alt="QR code for phone pairing"></div>
+          <div>
+            <div class="status-line" id="pair-status"><span class="dot"></span>Waiting for phone</div>
+            <div class="pair-steps mt-2">
+              <div class="pair-step" id="pair-step-1"><b>1</b><span>Open your phone camera and scan the code.</span></div>
+              <div class="pair-step" id="pair-step-2"><b>2</b><span>Keep the phone page visible and unlocked.</span></div>
+              <div class="pair-step" id="pair-step-3"><b>3</b><span>Return here and enter the assessment.</span></div>
+            </div>
+            <button class="btn mt-3" id="paired-btn" disabled>Phone connected — enter test</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam" class="hidden" aria-label="Assessment questions">
+      <div class="exam-layout">
+        <aside class="exam-rail" aria-label="Question navigation">
+          <div class="rail-card">
+            <div class="rail-head">Questions</div>
+            <div class="question-index" id="qnav" role="group" aria-label="Question navigator"></div>
+            <div class="nav-legend" aria-label="Question status legend">
+              <span><i class="legend-swatch current"></i> Current</span>
+              <span><i class="legend-swatch done"></i> Answered</span>
+              <span><i class="legend-swatch failed"></i> Needs review</span>
+              <span><i class="legend-swatch"></i> Unanswered</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="question-workspace">
+          <article class="surface question-card" id="q-card" aria-live="polite">
+            <div id="q-body"></div>
+          </article>
+        </div>
+
+        <aside class="exam-side" aria-label="Assessment details">
+          <div class="side-card">
+            <div class="side-head">Attempt</div>
+            <div class="side-body">
+              <div class="mini-stat"><span>Candidate</span><strong id="side-student">—</strong></div>
+              <div class="mini-stat"><span>Test</span><strong id="side-test" class="truncate">—</strong></div>
+              <div class="mini-stat"><span>Passing</span><strong id="side-pass">—</strong></div>
+              <div class="mini-stat"><span>Questions</span><strong id="side-count">—</strong></div>
+              <div id="side-stats" class="mt-1"></div>
+              <button class="btn secondary small flag-button mt-2" id="flag-btn" type="button">Flag question</button>
+              <p class="field-hint mt-1">Flags are local review markers and do not affect scoring.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="exam-footer">
+        <div class="exam-footer-inner">
+          <div class="progress-summary" aria-label="Question completion progress">
+            <span class="progress-label" id="prog-label">0 / 0 complete</span>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar"><span id="prog"></span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn secondary" id="prev-q" type="button">Previous</button>
+            <button class="btn" id="next-q" type="button">Next</button>
+            <button class="btn" id="submit-all" type="button">Submit test</button>
+            <button class="btn danger" id="giveup" type="button">Give up</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="result-view" class="hidden" aria-live="polite"></section>
+</main>
+
+<div id="modal-root"></div>
+<script src="/js/api.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>

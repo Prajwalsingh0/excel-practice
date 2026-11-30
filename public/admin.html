@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Practice — Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23166534'/%3E%3Cpath d='M4 4h8v8H4z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="admin-topbar-inner">
+    <a class="brand" href="/" aria-label="Excel Practice home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span><span class="brand-name">Excel Practice</span><span class="brand-sub">Admin console</span></span>
+    </a>
+    <div class="btn-row">
+      <span class="status-line" id="admin-user-status"><span class="dot"></span>Signed out</span>
+      <button class="btn secondary small hidden" id="logout-btn" type="button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container admin">
+  <section id="login-view" class="admin-login surface hidden" aria-labelledby="login-title">
+    <div class="card">
+      <div class="login-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="eyebrow">Administrator</div>
+      <h1 id="login-title" class="page-title mt-1">Sign in to the console</h1>
+      <p class="page-subtitle mt-1">Manage assessments, workbooks, validation rules, attempts, and analytics.</p>
+      <form id="login-form" class="mt-3">
+        <div class="field">
+          <label for="login-user">Username</label>
+          <input id="login-user" class="input" type="text" autocomplete="username" value="admin" required>
+        </div>
+        <div class="field mt-2">
+          <label for="login-pass">Password</label>
+          <input id="login-pass" class="input" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn block mt-3" id="login-btn" type="submit">Sign in</button>
+        <p id="login-err" class="field-error mt-2" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">Operations</div>
+        <h1 class="page-title mt-1">Assessment control surface</h1>
+        <p class="page-subtitle">Tests, questions, datasets, submissions, and validation signals.</p>
+      </div>
+    </div>
+
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Admin navigation">
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button type="button" data-tab="dash" class="active"><span class="nav-index">01</span>Dashboard</button>
+          <button type="button" data-tab="questions"><span class="nav-index">02</span>Questions</button>
+          <button type="button" data-tab="tests"><span class="nav-index">03</span>Tests</button>
+          <button type="button" data-tab="datasets"><span class="nav-index">04</span>Datasets</button>
+          <button type="button" data-tab="submissions"><span class="nav-index">05</span>Submissions</button>
+          <button type="button" data-tab="analytics"><span class="nav-index">06</span>Analytics</button>
+          <button type="button" data-tab="users"><span class="nav-index">07</span>Users</button>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-mobile-tabs" aria-label="Admin sections">
+          <button type="button" data-tab="dash" class="active">Dashboard</button>
+          <button type="button" data-tab="questions">Questions</button>
+          <button type="button" data-tab="tests">Tests</button>
+          <button type="button" data-tab="datasets">Datasets</button>
+          <button type="button" data-tab="submissions">Submissions</button>
+          <button type="button" data-tab="analytics">Analytics</button>
+          <button type="button" data-tab="users">Users</button>
+        </div>
+
+        <div id="tab-dash"></div>
+        <div id="tab-questions" class="hidden"></div>
+        <div id="tab-tests" class="hidden"></div>
+        <div id="tab-datasets" class="hidden"></div>
+        <div id="tab-submissions" class="hidden"></div>
+        <div id="tab-analytics" class="hidden"></div>
+        <div id="tab-users" class="hidden"></div>
+      </main>
+    </div>
+  </div>
+</main>
+
+<div id="modal-root"></div>
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
