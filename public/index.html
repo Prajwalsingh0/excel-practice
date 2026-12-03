@@ -4,6 +4,8 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel Practice — Assessment Platform</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23166534'/%3E%3Cpath d='M4 4h8v8H4z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4 8h8M8 4v8' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
@@ -18,25 +20,45 @@
 </header>
 
 <main class="landing-hero">
-  <section class="landing-panel surface" aria-labelledby="landing-title">
-    <div class="landing-body">
+  <section class="landing-grid" aria-labelledby="landing-title">
+    <div class="hero-copy">
       <div class="eyebrow">Workbook validation platform</div>
-      <h1 id="landing-title" class="page-title mt-2">Excel assessment, verified cell by cell.</h1>
-      <p class="page-subtitle mt-1">Students download structured workbooks, complete real spreadsheet tasks in Excel, and submit finished files for server-side formula, pivot, chart, formatting, and range validation.</p>
-
-      <dl class="landing-facts">
-        <div class="fact"><dt>Input</dt><dd>Real <span class="mono">.xlsx</span> workbook uploads</dd></div>
-        <div class="fact"><dt>Engine</dt><dd>Formula results, pivots, charts, formatting, sheets, cells, and ranges</dd></div>
-        <div class="fact"><dt>Integrity</dt><dd>Phone pairing, focus state, fullscreen monitoring, and violation tracking</dd></div>
-        <div class="fact"><dt>Results</dt><dd>Per-check validation reports with exact score breakdowns</dd></div>
-      </dl>
+      <h1 id="landing-title" class="page-title">Excel assessment, <em>verified cell by cell.</em></h1>
+      <p class="lede">Students work in real Microsoft Excel and upload the finished <span class="mono">.xlsx</span>. The server opens the actual workbook and scores formulas, pivots, charts, and formatting against your rules.</p>
+      <div class="hero-actions">
+        <a class="btn large" href="/admin.html">Open admin console</a>
+        <a class="btn secondary large" href="#how">How it works</a>
+      </div>
+      <p class="hero-note">Students: use the test link your instructor shared.</p>
     </div>
-    <div class="workbook-strip" aria-label="Platform capabilities">
-      <div><strong>68</strong><span>seeded questions</span></div>
-      <div><strong>20</strong><span>workbook datasets</span></div>
-      <div><strong>Real</strong><span>Excel file validation</span></div>
+
+    <div class="sheet-mock" aria-hidden="true">
+      <div class="sheet-bar"><i></i><i></i><i></i>&nbsp; sales_q3.xlsx</div>
+      <div class="sheet-formula"><b>D5</b><span>=SUMIFS(C:C, A:A, "North")</span></div>
+      <div class="sheet-grid">
+        <div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h">D</div>
+        <div class="h">1</div><div>Region</div><div>Rep</div><div class="n">Units</div><div class="n">Revenue</div>
+        <div class="h">2</div><div>North</div><div>Asha</div><div class="n">120</div><div class="n">14,400</div>
+        <div class="h">3</div><div>South</div><div>Ravi</div><div class="n">95</div><div class="n">11,400</div>
+        <div class="h">4</div><div>North</div><div>Mei</div><div class="n">210</div><div class="n">25,200</div>
+        <div class="h">5</div><div>Total</div><div></div><div class="n">330</div><div class="n sel">39,600</div>
+      </div>
+      <div class="sheet-check"><span>✓ SUMIFS result matches</span><span class="mono">4 / 4 checks</span></div>
     </div>
   </section>
+
+  <section id="how" class="feature-grid" aria-label="Capabilities">
+    <article class="feature"><div class="ico">fx</div><h3>Formula results</h3><p>Cached values, tolerances, and required functions are checked on the real file.</p></article>
+    <article class="feature"><div class="ico">PT</div><h3>Pivots &amp; charts</h3><p>Pivot-table and chart XML is inspected, not just the cells around it.</p></article>
+    <article class="feature"><div class="ico">QR</div><h3>Phone pairing</h3><p>A companion device, focus tracking, and fullscreen monitoring keep attempts honest.</p></article>
+    <article class="feature"><div class="ico">✓</div><h3>Instant reports</h3><p>Per-check pass/fail feedback and exact score breakdowns after every upload.</p></article>
+  </section>
+
+  <div class="workbook-strip" aria-label="Platform at a glance">
+    <div><strong>68</strong><span>seeded questions</span></div>
+    <div><strong>20</strong><span>workbook datasets</span></div>
+    <div><strong>100%</strong><span>real Excel file validation</span></div>
+  </div>
 </main>
 </body>
 </html>
